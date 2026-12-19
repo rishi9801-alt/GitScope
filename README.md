@@ -131,6 +131,28 @@ pytest -v
 
 Current backend test result: **9 tests passed.**
 
+
+# GitScope — GitHub Developer Intelligence Platform
+
+[![Live Demo](https://img.shields.io/badge/Live-Demo-blue?style=for-the-badge)](https://gitscope-platform.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/rishi9801-alt/GitScope)
+
+## Live Demo
+
+Explore GitScope: https://gitscope-platform.vercel.app
+
+## Screenshots
+
+### Developer Profile & Analytics
+![GitScope Home](docs/screenshots/home.png)
+
+### Developer Comparison
+![GitScope Compare](docs/screenshots/compare.png)
+
+### Repository Analytics
+![GitScope Analytics](docs/screenshots/analytics.png)
+
+
 ## Purpose
 
 GitScope was developed as a full-stack development project to demonstrate API integration, backend development, frontend engineering, data processing, and interactive dashboard design.
