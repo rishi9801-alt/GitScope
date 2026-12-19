@@ -1,40 +1,49 @@
 # GitScope — GitHub Developer Intelligence Platform
 
-GitScope is a full-stack web application that helps users explore GitHub developers, analyze repository statistics, and compare developers through an interactive dashboard.
+[![Live Demo](https://img.shields.io/badge/Live-Demo-blue?style=for-the-badge)](https://gitscope-platform.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/rishi9801-alt/GitScope)
+
+GitScope is a full-stack GitHub developer intelligence platform that enables users to discover developers, explore repository statistics, analyze development activity, and compare GitHub profiles through an interactive dashboard.
+
+**Live Application:** https://gitscope-platform.vercel.app
 
 ## Features
 
 - **Developer Search:** Search and explore public GitHub developer profiles.
-- **Profile Analytics:** View followers, repositories, stars, and other profile statistics.
-- **Repository Insights:** Analyze original repositories, forks, stars, and programming language distribution.
-- **Developer Comparison:** Compare two GitHub developers side by side.
-- **Interactive Dashboard:** Explore GitHub data through a clean and responsive interface.
+- **Profile Analytics:** View followers, public repositories, and profile statistics.
+- **Repository Insights:** Analyze repository stars, forks, original repositories, and programming language distribution.
+- **Developer Comparison:** Compare two GitHub developers side by side using profile and repository metrics.
+- **Interactive Dashboard:** Explore developer information through a responsive interface.
+- **REST API Integration:** Retrieve and process developer and repository data using the GitHub REST API.
 
 ## Technology Stack
 
-### Frontend
-- React
-- JavaScript
-- Tailwind CSS
-- Vite
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, Tailwind CSS, Vite |
+| Backend | Python, FastAPI, Pydantic, HTTPX |
+| API | GitHub REST API |
+| Deployment | Vercel, Render |
+| Testing | Pytest |
+| Version Control | Git, GitHub |
 
-### Backend
-- Python
-- FastAPI
-- Pydantic
-- HTTPX
+## Project Architecture
 
-### Data Source
-- GitHub REST API
+GitScope uses a separate frontend and backend architecture.
+
+- **Frontend:** React-based interface for searching developers, displaying analytics, and comparing profiles.
+- **Backend:** FastAPI application responsible for API requests, data processing, and repository analytics.
+- **External API:** GitHub REST API provides public developer and repository information.
 
 ## Project Structure
 
 ```text
-github-profile-finder/
+GitScope/
 │
 ├── backend/
 │   ├── app/
 │   │   ├── api/
+│   │   │   └── routes/
 │   │   ├── schemas/
 │   │   ├── services/
 │   │   └── main.py
@@ -50,7 +59,6 @@ github-profile-finder/
 │   ├── Navbar.jsx
 │   └── Footer.jsx
 │
-├── requirements.txt
 ├── index.html
 ├── package.json
 └── README.md
@@ -62,17 +70,17 @@ github-profile-finder/
 
 ```bash
 git clone https://github.com/rishi9801-alt/GitScope.git
-cd YOUR_REPOSITORY
+cd GitScope
 ```
 
-### 2. Start the backend
+### 2. Set up the backend
 
 ```bash
 cd backend
 python -m venv .venv
 ```
 
-Activate the environment on Windows:
+Activate the virtual environment on Windows:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -84,78 +92,63 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Start the API:
+Start the backend server:
 
 ```bash
 python -m uvicorn app.main:app --reload
 ```
 
-Backend runs at:
+Backend URL: http://127.0.0.1:8000
 
-`http://127.0.0.1:8000`
+API documentation: http://127.0.0.1:8000/docs
 
-API documentation:
+### 3. Set up the frontend
 
-`http://127.0.0.1:8000/docs`
-
-### 3. Start the frontend
-
-Open another terminal in the project root:
+Open another terminal in the GitScope project root:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Frontend runs at:
-
-`http://localhost:5173`
+Frontend URL: http://localhost:5173
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/v1/health` | API health check |
-| GET | `/api/v1/developers/search` | Search developers |
-| GET | `/api/v1/developers/{username}` | Get developer profile |
-| GET | `/api/v1/developers/{username}/repositories` | Repository analytics |
-| GET | `/api/v1/developers/compare/{username1}/{username2}` | Compare developers |
+| GET | `/api/v1/developers/search` | Search GitHub developers |
+| GET | `/api/v1/developers/{username}` | Retrieve developer profile |
+| GET | `/api/v1/developers/{username}/repositories` | Retrieve repository analytics |
+| GET | `/api/v1/developers/compare/{username1}/{username2}` | Compare two developers |
 
 ## Testing
 
-Run backend tests:
+Backend tests are implemented using Pytest.
+
+Run the test suite:
 
 ```bash
 pytest -v
 ```
 
-Current backend test result: **9 tests passed.**
+**Latest test result:** 9 tests passed.
 
+## Deployment
 
-# GitScope — GitHub Developer Intelligence Platform
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend API | Render |
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-blue?style=for-the-badge)](https://gitscope-platform.vercel.app)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/rishi9801-alt/GitScope)
-
-## Live Demo
-
-Explore GitScope: https://gitscope-platform.vercel.app
-
-## Screenshots
-
-### Developer Profile & Analytics
-![GitScope Home](docs/screenshots/home.png)
-
-### Developer Comparison
-![GitScope Compare](docs/screenshots/compare.png)
-
-### Repository Analytics
-![GitScope Analytics](docs/screenshots/analytics.png)
-
+- **Live Application:** https://gitscope-platform.vercel.app
+- **Backend API:** https://gitscope-lbpn.onrender.com
+- **API Documentation:** https://gitscope-lbpn.onrender.com/docs
 
 ## Purpose
 
-GitScope was developed as a full-stack development project to demonstrate API integration, backend development, frontend engineering, data processing, and interactive dashboard design.
+GitScope was developed to demonstrate full-stack application development, REST API integration, backend engineering, repository data analysis, and interactive dashboard development.
 
 ## Author
 
@@ -163,5 +156,5 @@ GitScope was developed as a full-stack development project to demonstrate API in
 
 Computer Science and Cybersecurity Student
 
-- GitHub: [rishi9801-alt](https://github.com/rishi9801-alt)
-- LinkedIn: [Rishav Raj](https://www.linkedin.com/in/rishav-raj-a6a764324/)
+- **GitHub:** https://github.com/rishi9801-alt
+- **LinkedIn:** https://www.linkedin.com/in/rishav-raj-a6a764324/
