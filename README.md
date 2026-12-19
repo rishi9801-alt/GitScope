@@ -146,6 +146,17 @@ pytest -v
 - **Backend API:** https://gitscope-lbpn.onrender.com
 - **API Documentation:** https://gitscope-lbpn.onrender.com/docs
 
+## Screenshots
+
+### Developer Profile & Analytics
+![GitScope Home](docs/screenshots/home.png)
+
+### Developer Comparison
+![GitScope Compare](docs/screenshots/compare.png)
+
+### Repository Analytics
+![GitScope Analytics](docs/screenshots/analytics.png)
+
 ## Purpose
 
 GitScope was developed to demonstrate full-stack application development, REST API integration, backend engineering, repository data analysis, and interactive dashboard development.
