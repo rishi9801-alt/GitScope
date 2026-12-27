@@ -1,7 +1,22 @@
 
+import os
 import httpx
 
 GITHUB_API_BASE = "https://api.github.com"
+
+
+def github_headers():
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+
+    token = os.getenv("GITHUB_TOKEN")
+
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    return headers
 
 
 class GitHubServiceError(Exception):
@@ -15,10 +30,7 @@ class GitHubRateLimitError(GitHubServiceError):
 async def search_github_users(query: str, per_page: int = 10):
     url = f"{GITHUB_API_BASE}/search/users"
 
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-    }
+    headers = github_headers()
 
     params = {
         "q": query,
@@ -60,10 +72,7 @@ async def search_github_users(query: str, per_page: int = 10):
 async def get_github_user(username: str):
     url = f"{GITHUB_API_BASE}/users/{username}"
 
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-    }
+    headers = github_headers()
 
     async with httpx.AsyncClient(timeout=15.0) as client:
         try:
@@ -101,14 +110,10 @@ async def get_github_user(username: str):
             ) from exc
 
 
-
 async def get_github_repositories(username: str):
     url = f"{GITHUB_API_BASE}/users/{username}/repos"
 
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-    }
+    headers = github_headers()
 
     all_repositories = []
     page = 1
